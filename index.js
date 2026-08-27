@@ -52,7 +52,7 @@ app.put("/students/:id", (req, res) => {
 app.delete("/students/:id", (req, res) => {
     const studentId = parseInt(req.params.id);
     const studentIndex = students.findIndex((t) => t.id === studentId);
-        if (student === -1) { //check if the student exists
+        if (studentIndex === -1) { //check if the student exists
             return res.status(404).json({ error: "Student not found" });
         }
         students.splice(studentIndex, 1);
